@@ -1,3 +1,23 @@
+# Publication du site sur GitHub Pages, à chaque push sur `main`.
+#
+# ⚠️ CE FICHIER EST LA RÉFÉRENCE DES SITES CLIENTS. Le prompt « site web » de
+# Nowork demande de le lire et de le reproduire : une erreur ici se recopie
+# dans le site du prochain client, et ne se voit qu'au premier push.
+#
+# ⚠️ PAS D'ÉTAPE `actions/configure-pages`, ET C'EST VOULU. Elle interroge
+# l'API Pages du dépôt et répond « Get Pages site failed — HttpError: Not
+# Found » tant que Pages n'a jamais été activé : c'est-à-dire au tout premier
+# push d'un dépôt neuf, exactement le moment où l'on regarde si ça marche.
+# (Vu sur smoothride-site le 3 septembre 2026 : job en échec en 20 s, alors que
+# le code était bon.) Elle ne sert qu'à calculer un chemin de base pour un site
+# servi sous /nom-du-depot/ ; celui-ci vit à la racine de son domaine, donc
+# elle n'apportait rien et ne pouvait que casser.
+#
+# IL RESTE UNE CASE À COCHER, UNE FOIS PAR DÉPÔT : Settings → Pages → Source
+# « GitHub Actions ». Le job de déploiement en a besoin. L'option `enablement`
+# de `configure-pages` sait le faire seule, mais exige un jeton personnel en
+# secret du dépôt : plus de mise en place que la case qu'elle remplace.
+
 name: Deploy to GitHub Pages
 
 on:
@@ -19,12 +39,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -33,11 +53,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './dist'
 
@@ -50,4 +67,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

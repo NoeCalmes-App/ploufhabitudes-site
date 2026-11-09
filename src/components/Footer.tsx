@@ -30,6 +30,11 @@ export default function Footer() {
         </div>
         <div className="mt-8 pt-8 text-center text-sm text-plouf-subtitle">
           {text.copyright}
+          <p className="mt-2">
+            <a href="https://noecalmes.fr" target="_blank" rel="noopener" className="hover:text-plouf-title hover:underline underline-offset-2 transition-colors">
+              Application et site conçus par Noé Calmes
+            </a>
+          </p>
         </div>
       </div>
     </footer>

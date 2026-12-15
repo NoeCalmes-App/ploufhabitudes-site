@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditions générales d'utilisation – Plouff Habitudes</title>
+  <meta name="description" content="Conditions générales d'utilisation de l'application mobile Plouff Habitudes." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #fdefeb;
+      color: #3F3A36;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #F7E1CE;
+      box-shadow: 0 4px 6px -4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #3F3A36;
+      text-decoration: none;
+    }
+    .header-nav { display: flex; gap: 1.5rem; }
+    .header-nav a {
+      text-decoration: none;
+      color: #7A6F68;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover, .header-nav a.active { color: #3F3A36; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; color: #3F3A36; padding: 0.25rem; }
+    .mobile-menu { display: none; background: #ffffff; border-bottom: 1px solid #F7E1CE; box-shadow: 0 4px 6px -4px rgba(0,0,0,0.05); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu-inner { padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .mobile-menu a { text-decoration: none; color: #7A6F68; font-weight: 600; padding: 0.75rem 1rem; border-radius: 0.5rem; display: block; transition: background 0.2s; }
+    .mobile-menu a:hover, .mobile-menu a.active { background: #fcebe4; color: #3F3A36; }
+    @media (max-width: 640px) { .header-nav { display: none; } .hamburger { display: block; } }
+
+    /* MAIN */
+    main { flex: 1; max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; width: 100%; }
+    h1 { font-size: 2rem; font-weight: 700; color: #3F3A36; margin-bottom: 0.25rem; }
+    .last-update { font-size: 0.875rem; color: #7A6F68; font-style: italic; margin-bottom: 2rem; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+      padding: 2rem;
+    }
+    .section { margin-bottom: 2rem; }
+    .section:last-child { margin-bottom: 0; }
+    h2 { font-size: 1.1rem; font-weight: 700; color: #3F3A36; margin-bottom: 1rem; }
+    p { color: #7A6F68; margin-bottom: 0.75rem; }
+    ul { list-style: disc; padding-left: 1.5rem; color: #7A6F68; }
+    ul li { margin-bottom: 0.4rem; }
+    a { color: #E99483; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    strong { color: #3F3A36; }
+
+    /* LANG SWITCH */
+    .lang-switch {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .lang-btn {
+      background: none;
+      border: 1px solid #F7E1CE;
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+      color: #7A6F68;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: #E99483;
+      color: #fff;
+      border-color: #E99483;
+    }
+
+    .section-en { display: none; }
+    .section-fr { display: block; }
+
+    /* FOOTER */
+    footer {
+      background: #fdefeb;
+      border-top: 1px solid #F7E1CE;
+      padding: 3rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .footer-logo { font-size: 1.5rem; font-weight: 700; color: #3F3A36; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; color: #7A6F68; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #3F3A36; }
+    .footer-copy { font-size: 0.875rem; color: #7A6F68; text-align: center; border-top: 1px solid #F7E1CE; padding-top: 1.5rem; width: 100%; }
+  </style>
+  <noscript><style>
+    .lang-switch { display: none; }
+    .section-en { display: block; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #F7E1CE; }
+  </style></noscript>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="header-logo">Plouff Habitudes</a>
+    <nav class="header-nav">
+      <a href="/privacy">Confidentialité</a>
+      <a href="/terms" class="active">Conditions</a>
+      <a href="/support">Support</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger-btn" aria-label="Menu">
+      <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/privacy">Confidentialité</a>
+      <a href="/terms" class="active">Conditions</a>
+      <a href="/support">Support</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1 id="page-title">Conditions générales d'utilisation</h1>
+  <p class="last-update" id="page-date">Dernière mise à jour : 26 janvier 2025</p>
+
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('fr')" id="btn-fr">Français</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">English</button>
+  </div>
+
+  <div class="card">
+
+    <!-- FRANÇAIS -->
+    <div class="section-fr" id="content-fr">
+      <div class="section">
+        <h2>1. PRÉAMBULE</h2>
+        <p>Les présentes Conditions Générales d'Utilisation (ci-après les « CGU ») ont pour objet de définir les modalités et conditions dans lesquelles l'application mobile Plouff Habitudes (ci-après l'« Application ») est mise à disposition et utilisée par tout utilisateur.</p>
+        <p>L'Application est éditée par :<br /><strong>Nom de la société / Éditeur :</strong> Noé Calmes<br /><strong>Forme juridique :</strong> Micro Entreprise<br /><strong>Email de contact :</strong> <a href="mailto:support@plouff-habitudes.com">support@plouff-habitudes.com</a></p>
+        <p>L'Application est destinée à être utilisée dans le monde entier. Certaines dispositions peuvent varier selon la législation locale applicable.</p>
+      </div>
+      <div class="section">
+        <h2>2. DÉFINITIONS</h2>
+        <p>Application : l'application mobile Plouff Habitudes.</p>
+        <p>Utilisateur : toute personne physique utilisant l'Application.</p>
+        <p>Compte : espace personnel créé par l'Utilisateur.</p>
+        <p>Services : ensemble des fonctionnalités proposées par l'Application.</p>
+        <p>Abonnement : formule payante donnant accès à certaines fonctionnalités premium.</p>
+      </div>
+      <div class="section">
+        <h2>3. ACCEPTATION DES CGU</h2>
+        <p>L'accès et l'utilisation de l'Application impliquent l'acceptation pleine et entière des présentes CGU.</p>
+        <p>L'Utilisateur reconnaît avoir pris connaissance des CGU avant toute utilisation de l'Application et les accepter sans réserve.</p>
+        <p>En cas de désaccord avec tout ou partie des CGU, l'Utilisateur doit cesser immédiatement l'utilisation de l'Application.</p>
+      </div>
+      <div class="section">
+        <h2>4. DESCRIPTION DE L'APPLICATION</h2>
+        <p>Plouff Habitudes est une application de suivi d'habitudes visant à aider les utilisateurs à construire et maintenir des routines quotidiennes positives.</p>
+        <p>Le concept repose notamment sur :</p>
+        <ul>
+          <li>La création et le suivi d'habitudes quotidiennes,</li>
+          <li>Le maintien de séries pour encourager la régularité,</li>
+          <li>La visualisation de statistiques de progression,</li>
+          <li>La réception de rappels personnalisables.</li>
+        </ul>
+        <p>L'Utilisateur reconnaît que l'Application est un outil d'aide à la création d'habitudes et que les résultats dépendent de son engagement personnel et de sa régularité.</p>
+      </div>
+      <div class="section">
+        <h2>5. ACCÈS À L'APPLICATION</h2>
+        <p>L'Application est accessible gratuitement, avec des fonctionnalités optionnelles accessibles via abonnement.</p>
+        <p>Certaines fonctionnalités nécessitent une connexion Internet, la création d'un Compte et l'acceptation de permissions système (notifications, etc.).</p>
+        <p>L'Utilisateur est seul responsable de la configuration de son appareil et de l'activation des autorisations nécessaires.</p>
+      </div>
+      <div class="section">
+        <h2>6. CRÉATION DE COMPTE</h2>
+        <p>La création d'un Compte peut s'effectuer via une adresse email ou via des services tiers tels que Sign in with Apple.</p>
+        <p>L'Utilisateur s'engage à fournir des informations exactes et à les maintenir à jour.</p>
+        <p>L'Utilisateur est responsable de la confidentialité de ses identifiants et de toute utilisation de son Compte.</p>
+      </div>
+      <div class="section">
+        <h2>7. CONDITIONS D'UTILISATION</h2>
+        <p>L'Utilisateur s'engage à utiliser l'Application conformément à sa finalité, à ne pas détourner les fonctionnalités à des fins frauduleuses ou illicites, à ne pas porter atteinte aux droits de l'éditeur ou de tiers et à ne pas tenter d'entraver le bon fonctionnement de l'Application.</p>
+        <p>Toute utilisation abusive pourra entraîner la suspension ou la suppression du Compte.</p>
+      </div>
+      <div class="section">
+        <h2>8. ABONNEMENTS</h2>
+        <p>Certaines fonctionnalités sont accessibles via abonnement (mensuel, annuel ou autre formule).</p>
+        <p>Les modalités tarifaires, de renouvellement et de résiliation sont précisées dans les Conditions Générales de Vente.</p>
+      </div>
+      <div class="section">
+        <h2>9. PROPRIÉTÉ INTELLECTUELLE</h2>
+        <p>L'Application, son contenu, son code, son design et ses marques sont protégés par le droit de la propriété intellectuelle.</p>
+        <p>Toute reproduction, représentation ou exploitation non autorisée est strictement interdite.</p>
+      </div>
+      <div class="section">
+        <h2>10. DISPONIBILITÉ DE L'APPLICATION</h2>
+        <p>L'éditeur s'efforce d'assurer l'accès à l'Application 24h/24 et 7j/7, sans toutefois garantir une disponibilité continue.</p>
+        <p>Des interruptions peuvent intervenir notamment pour maintenance ou mise à jour.</p>
+      </div>
+      <div class="section">
+        <h2>11. RESPONSABILITÉ</h2>
+        <p>L'Application est fournie « en l'état ».</p>
+        <p>L'éditeur ne saurait être tenu responsable des dysfonctionnements liés au matériel ou au système d'exploitation, de pertes de données ou de dommages indirects.</p>
+      </div>
+      <div class="section">
+        <h2>12. DONNÉES PERSONNELLES</h2>
+        <p>Les données personnelles sont traitées conformément à la réglementation applicable, notamment le Règlement Général sur la Protection des Données (RGPD).</p>
+        <p>Les modalités de traitement sont détaillées dans la <a href="/privacy">Politique de Confidentialité</a> de l'Application.</p>
+      </div>
+      <div class="section">
+        <h2>13. MODIFICATION DES CGU</h2>
+        <p>L'éditeur se réserve le droit de modifier les présentes CGU à tout moment.</p>
+        <p>L'Utilisateur sera informé de toute modification substantielle.</p>
+      </div>
+      <div class="section">
+        <h2>14. DURÉE ET RÉSILIATION</h2>
+        <p>Les CGU sont conclues pour une durée indéterminée.</p>
+        <p>L'Utilisateur peut cesser d'utiliser l'Application à tout moment.</p>
+        <p>L'éditeur peut suspendre ou résilier l'accès en cas de violation des CGU.</p>
+      </div>
+      <div class="section">
+        <h2>15. DROIT APPLICABLE ET JURIDICTION COMPÉTENTE</h2>
+        <p>Les présentes CGU sont régies par le droit français.</p>
+        <p>En cas de litige, et à défaut de résolution amiable, les tribunaux compétents seront ceux du ressort du siège social de l'éditeur, sous réserve des dispositions impératives applicables.</p>
+      </div>
+      <div class="section">
+        <h2>16. CONTACT</h2>
+        <p>Pour toute question relative aux présentes Conditions Générales d'Utilisation :</p>
+        <p>Email : <a href="mailto:support@plouff-habitudes.com">support@plouff-habitudes.com</a></p>
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <div class="section-en" id="content-en" lang="en">
+      <div class="section">
+        <h2>1. PREAMBLE</h2>
+        <p>These General Terms of Use (hereinafter the "Terms") aim to define the terms and conditions under which the Plouff Habitudes mobile application (hereinafter the "Application") is made available and used by any user.</p>
+        <p>The Application is published by:<br /><strong>Company name / Publisher:</strong> Noé Calmes<br /><strong>Legal form:</strong> Micro Enterprise<br /><strong>Contact email:</strong> <a href="mailto:support@plouff-habitudes.com">support@plouff-habitudes.com</a></p>
+        <p>The Application is intended for worldwide use. Certain provisions may vary according to applicable local legislation.</p>
+      </div>
+      <div class="section">
+        <h2>2. DEFINITIONS</h2>
+        <p>Application: the Plouff Habitudes mobile application.</p>
+        <p>User: any individual using the Application.</p>
+        <p>Account: personal space created by the User.</p>
+        <p>Services: all features offered by the Application.</p>
+        <p>Subscription: paid plan giving access to certain premium features.</p>
+      </div>
+      <div class="section">
+        <h2>3. ACCEPTANCE OF TERMS</h2>
+        <p>Access to and use of the Application implies full acceptance of these Terms.</p>
+        <p>The User acknowledges having read the Terms before any use of the Application and accepts them without reservation.</p>
+        <p>In case of disagreement with all or part of the Terms, the User must immediately cease using the Application.</p>
+      </div>
+      <div class="section">
+        <h2>4. APPLICATION DESCRIPTION</h2>
+        <p>Plouff Habitudes is a habit tracking application aimed at helping users build and maintain positive daily routines.</p>
+        <p>The concept is based on:</p>
+        <ul>
+          <li>Creating and tracking daily habits,</li>
+          <li>Maintaining streaks to encourage consistency,</li>
+          <li>Viewing progress statistics,</li>
+          <li>Receiving customizable reminders.</li>
+        </ul>
+        <p>The User acknowledges that the Application is a tool to assist with habit building and that results depend on their personal commitment and consistency.</p>
+      </div>
+      <div class="section">
+        <h2>5. APPLICATION ACCESS</h2>
+        <p>The Application is freely accessible, with optional features accessible via subscription.</p>
+        <p>Certain features require an Internet connection, Account creation and acceptance of system permissions (notifications, etc.).</p>
+        <p>The User is solely responsible for configuring their device and activating necessary permissions.</p>
+      </div>
+      <div class="section">
+        <h2>6. ACCOUNT CREATION</h2>
+        <p>Account creation can be done via email or via third-party services such as Sign in with Apple.</p>
+        <p>The User undertakes to provide accurate information and keep it updated.</p>
+        <p>The User is responsible for the confidentiality of their credentials and any use of their Account.</p>
+      </div>
+      <div class="section">
+        <h2>7. CONDITIONS OF USE</h2>
+        <p>The User undertakes to use the Application in accordance with its purpose, not to divert features for fraudulent or illicit purposes, not to infringe the rights of the publisher or third parties and not to attempt to hinder proper operation of the Application.</p>
+        <p>Any abusive use may result in suspension or deletion of the Account.</p>
+      </div>
+      <div class="section">
+        <h2>8. SUBSCRIPTIONS</h2>
+        <p>Certain features are accessible via subscription (monthly, annual or other plan).</p>
+        <p>Pricing, renewal and cancellation terms are specified in the General Sales Conditions.</p>
+      </div>
+      <div class="section">
+        <h2>9. INTELLECTUAL PROPERTY</h2>
+        <p>The Application, its content, code, design and trademarks are protected by intellectual property law.</p>
+        <p>Any unauthorized reproduction, representation or exploitation is strictly prohibited.</p>
+      </div>
+      <div class="section">
+        <h2>10. APPLICATION AVAILABILITY</h2>
+        <p>The publisher strives to ensure 24/7 access to the Application, without however guaranteeing continuous availability.</p>
+        <p>Interruptions may occur particularly for maintenance or updates.</p>
+      </div>
+      <div class="section">
+        <h2>11. LIABILITY</h2>
+        <p>The Application is provided "as is".</p>
+        <p>The publisher cannot be held liable for malfunctions related to hardware or operating system, data loss or indirect damages.</p>
+      </div>
+      <div class="section">
+        <h2>12. PERSONAL DATA</h2>
+        <p>Personal data is processed in accordance with applicable regulations, particularly the General Data Protection Regulation (GDPR).</p>
+        <p>Processing terms are detailed in the Application's <a href="/privacy">Privacy Policy</a>.</p>
+      </div>
+      <div class="section">
+        <h2>13. CHANGES TO TERMS</h2>
+        <p>The publisher reserves the right to modify these Terms at any time.</p>
+        <p>The User will be informed of any substantial modification.</p>
+      </div>
+      <div class="section">
+        <h2>14. DURATION AND TERMINATION</h2>
+        <p>The Terms are concluded for an indefinite period.</p>
+        <p>The User may stop using the Application at any time.</p>
+        <p>The publisher may suspend or terminate access in case of Terms violation.</p>
+      </div>
+      <div class="section">
+        <h2>15. APPLICABLE LAW AND JURISDICTION</h2>
+        <p>These Terms are governed by French law.</p>
+        <p>In case of dispute, and failing amicable resolution, the competent courts will be those of the publisher's registered office, subject to applicable mandatory provisions.</p>
+      </div>
+      <div class="section">
+        <h2>16. CONTACT</h2>
+        <p>For any question relating to these Terms and Conditions:</p>
+        <p>Email: <a href="mailto:support@plouff-habitudes.com">support@plouff-habitudes.com</a></p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Plouff Habitudes</div>
+    <div class="footer-links">
+      <a href="/privacy">Confidentialité</a>
+      <a href="/terms">Conditions</a>
+      <a href="/support">Support</a>
+    </div>
+    <div class="footer-copy">© 2025 Plouff Habitudes. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+    const isOpen = menu.classList.toggle('open');
+    iconMenu.style.display = isOpen ? 'none' : 'block';
+    iconClose.style.display = isOpen ? 'block' : 'none';
+  }
+  function setLang(lang) {
+    document.getElementById('content-fr').style.display = lang === 'fr' ? 'block' : 'none';
+    document.getElementById('content-en').style.display = lang === 'en' ? 'block' : 'none';
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('page-title').textContent = lang === 'fr' ? "Conditions générales d'utilisation" : 'Terms and Conditions';
+    document.getElementById('page-date').textContent = lang === 'fr' ? 'Dernière mise à jour : 26 janvier 2025' : 'Last updated: January 26, 2025';
+  }
+</script>
+
+</body>
+</html>

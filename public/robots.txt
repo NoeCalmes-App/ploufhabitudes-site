@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wakeupalarm.app/sitemap.xml
+Sitemap: https://plouff-habitudes.com/sitemap.xml

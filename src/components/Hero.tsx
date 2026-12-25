@@ -7,7 +7,7 @@ interface HeroProps {
 }
 
 // Le haut de la page : le titre, les deux boutiques, et l'application dans son téléphone.
-// Derrière le téléphone, un seul rond vert doux, sans contour ni mouvement : l'étang de Plouff.
+// Derrière le téléphone, un rond vert doux et deux vagues sans contour : l'étang de Plouff.
 export default function Hero({ lang }: HeroProps) {
   const t = lang === 'fr'
     ? {
@@ -42,9 +42,13 @@ export default function Hero({ lang }: HeroProps) {
         </div>
 
         <div className="relative h-[430px] sm:h-[540px] lg:h-[660px]">
-          {/* l'étang : un rond, rien d'autre */}
+          {/* l'étang */}
           <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] lg:w-[720px] lg:h-[720px]" aria-hidden="true">
             <span className="absolute inset-0 rounded-full bg-gradient-to-b from-plouf-etang/70 to-plouf-etang/10" />
+            {/* deux vagues douces, pleines et sans contour, qui partent du centre */}
+            {[0, 4].map((d) => (
+              <span key={d} className="absolute inset-0 rounded-full bg-plouf-etang-fonce/25 animate-onde" style={{ animationDelay: `${d}s` }} />
+            ))}
           </div>
 
           {/* le décalage (-translate-x) est sur l'enveloppe : une animation remplace le transform de son élément */}

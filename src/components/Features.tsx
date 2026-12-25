@@ -1,112 +1,48 @@
-import { CheckCircle, Flame, Calendar, Bell, Sparkles, BarChart3 } from 'lucide-react';
+import routine from '../assets/image/art-routine.webp';
+import soin from '../assets/image/art-soin.webp';
+import progres from '../assets/image/art-progres.webp';
 
 interface FeaturesProps {
   lang: 'en' | 'fr';
 }
 
+// Trois panneaux, un par écran de l'application. Chacun a sa teinte, prise dans les couleurs des habitudes,
+// et son téléphone posé en bas du panneau.
 export default function Features({ lang }: FeaturesProps) {
-  const content = {
-    en: {
-      title: 'Features',
-      features: [
-        {
-          icon: CheckCircle,
-          title: 'Daily Tracking',
-          description: 'Mark your habits as done with a simple tap. Track your progress day by day.'
-        },
-        {
-          icon: Flame,
-          title: 'Streaks',
-          description: 'Keep your motivation high with streaks. See how many days in a row you\'ve completed your habits.'
-        },
-        {
-          icon: Calendar,
-          title: 'Flexible Schedule',
-          description: 'Set habits for specific days or every day. Your routine, your rules.'
-        },
-        {
-          icon: Bell,
-          title: 'Smart Reminders',
-          description: 'Never forget a habit with customizable notifications at the perfect time.'
-        },
-        {
-          icon: Sparkles,
-          title: 'Beautiful Design',
-          description: 'A warm and cozy interface that makes tracking your habits a pleasure.'
-        },
-        {
-          icon: BarChart3,
-          title: 'Statistics',
-          description: 'Visualize your progress with clear charts and celebrate your achievements.'
-        }
+  const t = lang === 'fr'
+    ? [
+        { titre: 'Une routine à ta mesure', texte: "Tes habitudes, tes jours, l'heure du rappel. Ta routine, tes règles.", alt: "L'écran « Ajouter une habitude »" },
+        { titre: 'Un moment pour toi', texte: 'Respire avec Plouff, lis la pensée du jour. On avance doucement, ensemble.', alt: "L'écran « Plouff & toi », avec l'exercice de respiration" },
+        { titre: 'Ta série qui grandit', texte: 'Tes séries, ton taux de réussite, ton évolution. Tu vois le chemin parcouru.', alt: "L'écran des statistiques" },
       ]
-    },
-    fr: {
-      title: 'Fonctionnalités',
-      features: [
-        {
-          icon: CheckCircle,
-          title: 'Suivi Quotidien',
-          description: 'Marque tes habitudes comme faites d\'un simple tap. Suis tes progrès jour après jour.'
-        },
-        {
-          icon: Flame,
-          title: 'Séries',
-          description: 'Garde ta motivation avec les séries. Vois combien de jours consécutifs tu as complété tes habitudes.'
-        },
-        {
-          icon: Calendar,
-          title: 'Planning Flexible',
-          description: 'Définis des habitudes pour certains jours ou tous les jours. Ta routine, tes règles.'
-        },
-        {
-          icon: Bell,
-          title: 'Rappels Intelligents',
-          description: 'N\'oublie jamais une habitude grâce aux notifications personnalisables au moment idéal.'
-        },
-        {
-          icon: Sparkles,
-          title: 'Design Soigné',
-          description: 'Une interface chaleureuse et cocooning qui rend le suivi de tes habitudes agréable.'
-        },
-        {
-          icon: BarChart3,
-          title: 'Statistiques',
-          description: 'Visualise tes progrès avec des graphiques clairs et célèbre tes réussites.'
-        }
-      ]
-    }
-  };
-
-  const text = content[lang];
+    : [
+        { titre: 'A routine that fits you', texte: 'Your habits, your days, your reminder time. Your routine, your rules.', alt: 'The “Add a habit” screen' },
+        { titre: 'A moment for yourself', texte: 'Breathe with Plouff, read the thought of the day. Gently, together.', alt: 'The “Plouff & you” screen, with the breathing exercise' },
+        { titre: 'A streak that grows', texte: 'Your streaks, your success rate, your progress. See how far you have come.', alt: 'The statistics screen' },
+      ];
+  const panneaux = [
+    { img: routine, fond: 'bg-[#EFEAF6]', cls: 'w-[78%] sm:w-[60%] lg:w-[86%] -bottom-[34%] sm:-bottom-[30%] lg:-bottom-[38%]' },
+    { img: soin, fond: 'bg-[#E4EEE7]', cls: 'w-[84%] sm:w-[62%] lg:w-[92%] -bottom-[30%] sm:-bottom-[32%] lg:-bottom-[30%]' },
+    { img: progres, fond: 'bg-[#F6EFD9]', cls: 'w-[88%] sm:w-[64%] lg:w-[96%] -bottom-[30%] sm:-bottom-[32%] lg:-bottom-[34%]' },
+  ];
 
   return (
-    <section className="py-20 px-6 bg-plouf-background-secondary">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-bold text-center text-plouf-title mb-10 md:mb-16">
-          {text.title}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {text.features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={index}
-                className="bg-plouf-card p-8 rounded-2xl shadow-soft hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col items-center text-center"
-              >
-                <div className="w-14 h-14 bg-plouf-button-bg rounded-xl flex items-center justify-center mb-4">
-                  <Icon size={28} className="text-plouf-icon" />
-                </div>
-                <h3 className="text-xl font-bold text-plouf-title mb-3">
-                  {feature.title}
-                </h3>
-                <p className="text-plouf-subtitle text-sm">
-                  {feature.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+    <section className="bg-white px-5 sm:px-6 pb-16 lg:pb-28">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+        {t.map((p, i) => (
+          <article key={p.titre} className={`relative overflow-hidden rounded-[2rem] ${panneaux[i].fond} h-[500px] sm:h-[640px] lg:h-[600px] text-center lg:text-left`}>
+            <div className="relative z-10 p-7 lg:p-8">
+              <h3 className="font-titre font-bold text-plouf-title text-[1.7rem] leading-tight">{p.titre}</h3>
+              <p className="mt-3 text-plouf-subtitle leading-relaxed">{p.texte}</p>
+            </div>
+            <img
+              src={panneaux[i].img}
+              alt={p.alt}
+              loading="lazy"
+              className={`absolute left-1/2 -translate-x-1/2 max-w-none drop-shadow-[0_30px_40px_rgba(63,58,54,0.16)] ${panneaux[i].cls}`}
+            />
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -1,80 +1,83 @@
-import appLogo from '../assets/image/app.png';
+import { Check, Flame } from 'lucide-react';
+import art from '../assets/image/art-accueil.webp';
+import Boutiques from './Boutiques';
 
 interface HeroProps {
   lang: 'en' | 'fr';
 }
 
-const AppleIcon = () => (
-  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-  </svg>
-);
-
-const GooglePlayIcon = () => (
-  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-  </svg>
-);
-
+// Le haut de la page : le titre, les deux boutiques, et l'application avec Plouff qui fait signe.
+// Derrière le téléphone, des ondes : « plouf », c'est le bruit d'un caillou dans l'eau.
 export default function Hero({ lang }: HeroProps) {
-  const content = {
-    en: {
-      title: 'Build habits that stick',
-      subtitle: 'Your daily companion for positive routines',
-      description: 'Track your habits with ease. Set daily goals, maintain streaks, and celebrate your progress. Simple, beautiful, and effective.',
-      appStore: 'Download on the App Store',
-      googlePlay: 'Get it on Google Play'
-    },
-    fr: {
-      title: 'Crée des habitudes qui durent',
-      subtitle: 'Ton compagnon quotidien pour des routines positives',
-      description: 'Suis tes habitudes facilement. Définis tes objectifs quotidiens, maintiens tes séries, et célèbre tes progrès. Simple, beau, et efficace.',
-      appStore: 'Télécharger sur l\'App Store',
-      googlePlay: 'Disponible sur Google Play'
-    }
-  };
-
-  const text = content[lang];
+  const t = lang === 'fr'
+    ? {
+        titre1: ['Des habitudes', 'qui durent,'],
+        titre2: 'tout en douceur.',
+        texte: "Plouff, ta petite loutre, t'accompagne chaque jour. Tu coches, ta série grandit, et tu prends soin de toi.",
+        serie: 'Série', jours: '12 jours', fait: 'Méditer 10 minutes',
+        alt: "L'écran d'accueil de Plouff Habitudes, avec la loutre Plouff qui fait signe",
+      }
+    : {
+        titre1: ['Habits', 'that stick,'],
+        titre2: 'gently.',
+        texte: 'Plouff, your little otter, keeps you company every day. Tick it off, grow your streak, and take care of yourself.',
+        serie: 'Streak', jours: '12 days', fait: 'Meditate 10 minutes',
+        alt: 'The Plouff Habitudes home screen, with Plouff the otter waving',
+      };
 
   return (
-    <section className="bg-plouf-background pt-12 pb-16 md:py-32 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="order-1">
-            <p className="text-lg md:text-2xl text-plouf-subtitle mb-2 md:mb-4 font-normal">
-              {text.subtitle}
-            </p>
-            <h1 className="text-3xl md:text-6xl font-bold text-plouf-title mb-4 md:mb-4">
-              {text.title}
-            </h1>
-            <p className="text-sm md:text-lg text-plouf-subtitle mb-7 md:mb-9">
-              {text.description}
-            </p>
-            <div className="flex flex-row gap-2 md:gap-4 w-full md:w-auto">
-              <a
-                href="https://apps.apple.com/fr/app/plouf-habitudes/id6758303032"
-                className="flex-1 md:flex-initial flex items-center justify-center gap-2 md:gap-3 px-4 md:px-6 py-3 md:py-4 bg-plouf-button-bg text-plouf-button-text rounded-xl text-sm md:text-base font-semibold hover:opacity-90 transition-all hover:-translate-y-1 shadow-lg whitespace-nowrap"
-              >
-                <AppleIcon />
-                <span className="hidden sm:inline">{text.appStore}</span>
-                <span className="sm:hidden">App Store</span>
-              </a>
-              <a
-                href="https://play.google.com/store/apps/details?id=com.noecalmes.ploufetmoi3&hl=fr"
-                className="flex-1 md:flex-initial flex items-center justify-center gap-2 md:gap-3 px-4 md:px-6 py-3 md:py-4 bg-plouf-card text-plouf-title border border-plouf-border rounded-xl text-sm md:text-base font-semibold hover:bg-plouf-background-secondary transition-all hover:-translate-y-1 shadow-lg whitespace-nowrap"
-              >
-                <GooglePlayIcon />
-                <span className="hidden sm:inline">{text.googlePlay}</span>
-                <span className="sm:hidden">Play Store</span>
-              </a>
-            </div>
+    <section className="relative overflow-hidden bg-plouf-background">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-10 lg:pt-16 grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-6 lg:gap-10 items-center">
+        <div className="relative z-10 pb-2 lg:pb-24 text-center lg:text-left animate-monte">
+          <h1 className="font-titre font-bold text-plouf-title tracking-tight leading-[1.04] text-[2.6rem] sm:text-6xl xl:text-7xl ">
+            {t.titre1.map((l) => <span key={l} className="block">{l}</span>)}
+            <span className="block text-plouf-corail-fonce">{t.titre2}</span>
+          </h1>
+          <p className="mt-5 lg:mt-7 max-w-[30rem] mx-auto lg:mx-0 text-lg lg:text-xl leading-relaxed text-plouf-subtitle [text-wrap:pretty]">
+            {t.texte}
+          </p>
+          <div className="mt-8 lg:mt-10">
+            <Boutiques lang={lang} />
+          </div>
+        </div>
+
+        <div className="relative h-[430px] sm:h-[540px] lg:h-[660px]">
+          {/* les ondes */}
+          <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] lg:w-[720px] lg:h-[720px]" aria-hidden="true">
+            <span className="absolute inset-0 rounded-full bg-gradient-to-b from-plouf-etang/70 to-plouf-etang/10" />
+            {[0, 1.6, 3.2].map((d) => (
+              <span key={d} className="absolute inset-0 rounded-full border-2 border-plouf-etang-fonce/50 animate-onde" style={{ animationDelay: `${d}s` }} />
+            ))}
           </div>
 
-          <div className="order-2">
-            <img src={appLogo} alt="Plouff Habitudes App" className="w-52 h-52 md:w-72 md:h-72 rounded-2xl mx-auto shadow-xl" />
+          {/* le décalage (-translate-x) est sur l'enveloppe : une animation remplace le transform de son élément */}
+          <div className="absolute left-1/2 top-2 lg:top-0 -translate-x-1/2">
+            <img
+              src={art}
+              alt={t.alt}
+              width={896}
+              height={1780}
+              className="h-[560px] sm:h-[700px] lg:h-[760px] w-auto max-w-none animate-monte drop-shadow-[0_40px_60px_rgba(63,58,54,0.18)]"
+              style={{ animationDelay: '.15s' }}
+            />
+          </div>
+
+          {/* deux petites cartes qui flottent : ce que l'application fait, vu d'un coup d'œil */}
+          <div className="hidden lg:flex absolute left-0 xl:-left-4 top-[30%] items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-soft-lg animate-flotte" aria-hidden="true">
+            <span className="grid place-items-center w-10 h-10 rounded-xl bg-plouf-button-bg text-white"><Flame size={20} /></span>
+            <span className="leading-tight">
+              <span className="block text-xs text-plouf-subtitle">{t.serie}</span>
+              <span className="block font-titre font-semibold text-plouf-title">{t.jours}</span>
+            </span>
+          </div>
+          <div className="hidden lg:flex absolute right-0 xl:-right-10 top-[70%] items-center gap-3 rounded-2xl bg-plouf-lavande px-4 py-3 shadow-soft-lg animate-flotte" style={{ animationDelay: '1.5s' }} aria-hidden="true">
+            <span className="grid place-items-center w-7 h-7 rounded-full bg-plouf-success text-white"><Check size={16} strokeWidth={3} /></span>
+            <span className="font-medium text-plouf-title line-through decoration-plouf-title/40">{t.fait}</span>
           </div>
         </div>
       </div>
+      {/* le bas du téléphone se fond dans la section suivante */}
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent pointer-events-none" aria-hidden="true" />
     </section>
   );
 }

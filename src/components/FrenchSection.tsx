@@ -1,63 +1,39 @@
+import plouff from '../assets/image/plouff.webp';
+import Boutiques from './Boutiques';
+
 interface FrenchSectionProps {
   lang: 'en' | 'fr';
 }
 
-const AppleIcon = () => (
-  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-  </svg>
-);
-
-const GooglePlayIcon = () => (
-  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-  </svg>
-);
-
+// La fin de la page : l'étang, Plouff qui sort la tête de l'eau, et les deux boutiques.
+// Pas de « des milliers d'utilisateurs » : on n'écrit que ce qui est vrai.
 export default function FrenchSection({ lang }: FrenchSectionProps) {
-  const content = {
-    en: {
-      title: 'Ready to transform your daily routine?',
-      description: 'Join thousands of users who have already built lasting habits with Plouff Habitudes. Start small, stay consistent, and watch yourself grow.',
-      appStore: 'App Store',
-      googlePlay: 'Google Play'
-    },
-    fr: {
-      title: 'Prêt à transformer ta routine quotidienne ?',
-      description: 'Rejoins des milliers d\'utilisateurs qui ont déjà créé des habitudes durables avec Plouff Habitudes. Commence petit, reste régulier, et regarde-toi progresser.',
-      appStore: 'App Store',
-      googlePlay: 'Google Play'
-    }
-  };
-
-  const text = content[lang];
+  const t = lang === 'fr'
+    ? { titre: 'Prêt à faire plouf ?', texte: 'Commence petit, reste régulier. Plouff fait le reste du chemin avec toi.' }
+    : { titre: 'Ready to dive in?', texte: 'Start small, stay regular. Plouff walks the rest of the way with you.' };
 
   return (
-    <section className="py-20 px-6 bg-plouf-background-secondary">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-plouf-title mb-7 md:mb-6">
-          {text.title}
-        </h2>
-        <p className=" text-lg md:text-xl text-plouf-subtitle mb-8">
-          {text.description}
-        </p>
-        <div className="flex flex-row gap-2 md:gap-4 w-full md:w-auto justify-center">
-          <a
-            href="https://apps.apple.com/fr/app/plouf-habitudes/id6758303032"
-            className="flex-1 md:flex-initial flex items-center justify-center gap-2 md:gap-3 px-4 md:px-6 py-3 md:py-4 bg-plouf-button-bg text-plouf-button-text rounded-xl text-sm md:text-base font-semibold hover:opacity-90 transition-all hover:-translate-y-1 shadow-lg whitespace-nowrap"
-          >
-            <AppleIcon />
-            <span>{text.appStore}</span>
-          </a>
-          <a
-            href="https://play.google.com/store/apps/details?id=com.noecalmes.ploufetmoi3&hl=fr"
-            className="flex-1 md:flex-initial flex items-center justify-center gap-2 md:gap-3 px-4 md:px-6 py-3 md:py-4 bg-plouf-card text-plouf-title border border-plouf-border rounded-xl text-sm md:text-base font-semibold transition-all hover:-translate-y-1 shadow-lg whitespace-nowrap"
-          >
-            <GooglePlayIcon />
-            <span>{text.googlePlay}</span>
-          </a>
+    <section className="relative overflow-hidden bg-plouf-etang px-5 sm:px-6 pt-20 md:pt-28">
+      <svg className="absolute inset-x-0 -top-px w-full h-10 md:h-16 text-white" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 0h1440v28c-180 44-360 44-540 14S540-8 360 22 120 66 0 40z" />
+      </svg>
+      <div className="relative z-10 max-w-3xl mx-auto text-center">
+        <h2 className="font-titre font-bold text-plouf-title tracking-tight text-5xl md:text-7xl [text-wrap:balance]">{t.titre}</h2>
+        <p className="mt-5 text-lg md:text-xl text-plouf-title/75">{t.texte}</p>
+        <div className="mt-9">
+          <Boutiques lang={lang} centre />
         </div>
       </div>
+
+      <div className="relative mx-auto mt-14 h-[230px] md:h-[320px] max-w-3xl">
+        {[0, 1.6, 3.2].map((d) => (
+          <span key={d} className="absolute left-1/2 bottom-[-30%] w-[520px] h-[520px] -ml-[260px] rounded-full border-2 border-white/70 animate-onde" style={{ animationDelay: `${d}s` }} aria-hidden="true" />
+        ))}
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-[-16%] w-[300px] md:w-[400px]"><img src={plouff} alt="" width={760} height={745} loading="lazy" className="block w-full h-auto animate-flotte" /></div>
+      </div>
+      {/* l'eau, sur toute la largeur, devant Plouff */}
+      <div className="absolute inset-x-0 bottom-0 h-16 md:h-24 bg-plouf-etang-fonce" aria-hidden="true" />
+      <div className="absolute left-1/2 -translate-x-1/2 bottom-10 md:bottom-16 w-[160%] md:w-[120%] h-16 rounded-[50%] bg-plouf-etang-fonce" aria-hidden="true" />
     </section>
   );
 }

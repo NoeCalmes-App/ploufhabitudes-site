@@ -3,7 +3,7 @@ import { LanguageContext } from '../App';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import Features from '../components/Features';
-import Screenshots from '../components/Screenshots';
+import Essai from '../components/Essai';
 import FrenchSection from '../components/FrenchSection';
 import Footer from '../components/Footer';
 
@@ -14,8 +14,8 @@ export default function Home() {
     <div className="min-h-screen bg-white">
       <Header />
       <Hero lang={lang} />
+      <Essai lang={lang} />
       <Features lang={lang} />
-      <Screenshots lang={lang} />
       <FrenchSection lang={lang} />
       <Footer />
     </div>

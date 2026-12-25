@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import icone from '../assets/image/icone.webp';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,10 +14,11 @@ export default function Header() {
   ];
 
   return (
-    <header className="bg-plouf-card sticky top-0 z-50 border-b border-plouf-border shadow-soft">
+    <header className="bg-plouf-background/85 backdrop-blur-md sticky top-0 z-50 border-b border-plouf-border/60">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/">
-          <span className="text-2xl font-bold text-plouf-title">Plouff Habitudes</span>
+        <Link to="/" className="flex items-center gap-3">
+          <img src={icone} alt="" width={40} height={40} className="w-10 h-10 rounded-xl shadow-soft" />
+          <span className="font-titre text-2xl font-bold text-plouf-title">Plouff Habitudes</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-6">

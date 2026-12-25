@@ -29,7 +29,7 @@ export default function Hero({ lang }: HeroProps) {
     <section className="relative overflow-hidden bg-plouf-background">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-10 lg:pt-16 grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-6 lg:gap-10 items-center">
         <div className="relative z-10 pb-2 lg:pb-24 text-center lg:text-left animate-monte">
-          <h1 className="font-titre font-bold text-plouf-title tracking-tight leading-[1.04] text-[2.6rem] sm:text-6xl xl:text-7xl ">
+          <h1 className="font-titre font-semibold text-plouf-title tracking-tight leading-[1.04] text-[2.6rem] sm:text-6xl xl:text-7xl ">
             {t.titre1.map((l) => <span key={l} className="block">{l}</span>)}
             <span className="block text-plouf-corail-fonce">{t.titre2}</span>
           </h1>
@@ -45,7 +45,7 @@ export default function Hero({ lang }: HeroProps) {
           {/* les ondes */}
           <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] lg:w-[720px] lg:h-[720px]" aria-hidden="true">
             <span className="absolute inset-0 rounded-full bg-gradient-to-b from-plouf-etang/70 to-plouf-etang/10" />
-            {[0, 1.6, 3.2].map((d) => (
+            {[0, 3, 6].map((d) => (
               <span key={d} className="absolute inset-0 rounded-full border-2 border-plouf-etang-fonce/50 animate-onde" style={{ animationDelay: `${d}s` }} />
             ))}
           </div>
@@ -63,11 +63,11 @@ export default function Hero({ lang }: HeroProps) {
           </div>
 
           {/* deux petites cartes qui flottent : ce que l'application fait, vu d'un coup d'œil */}
-          <div className="hidden lg:flex absolute left-0 xl:-left-4 top-[30%] items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-soft-lg animate-flotte" aria-hidden="true">
+          <div className="hidden lg:flex absolute left-10 xl:left-7 top-[40%] items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-soft-lg animate-flotte" aria-hidden="true">
             <span className="grid place-items-center w-10 h-10 rounded-xl bg-plouf-button-bg text-white"><Flame size={20} /></span>
             <span className="leading-tight">
               <span className="block text-xs text-plouf-subtitle">{t.serie}</span>
-              <span className="block font-titre font-semibold text-plouf-title">{t.jours}</span>
+              <span className="block font-titre font-medium text-plouf-title">{t.jours}</span>
             </span>
           </div>
           <div className="hidden lg:flex absolute right-0 xl:-right-10 top-[70%] items-center gap-3 rounded-2xl bg-plouf-lavande px-4 py-3 shadow-soft-lg animate-flotte" style={{ animationDelay: '1.5s' }} aria-hidden="true">

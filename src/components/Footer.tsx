@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-3">
-            <span className="font-titre text-3xl font-bold text-plouf-title">Plouff Habitudes</span>
+            <span className="font-titre text-3xl font-semibold text-plouf-title">Plouff Habitudes</span>
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-sm">
             <Link to="/privacy" className="text-plouf-title/70 hover:text-plouf-title transition-colors">

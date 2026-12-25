@@ -32,7 +32,7 @@ export default {
         saute: { '0%,100%': { transform: 'translateY(0) rotate(0)' }, '30%': { transform: 'translateY(-22px) rotate(-4deg)' }, '60%': { transform: 'translateY(0) rotate(3deg)' }, '80%': { transform: 'translateY(-8px)' } },
         eclat: { '0%': { transform: 'scale(.3)', opacity: '.9' }, '100%': { transform: 'scale(2.1)', opacity: '0' } },
       },
-      animation: { onde: 'onde 5s ease-out infinite', flotte: 'flotte 6s ease-in-out infinite', monte: 'monte .9s cubic-bezier(.2,.8,.2,1) both', saute: 'saute .8s ease-in-out', eclat: 'eclat .9s ease-out both' },
+      animation: { onde: 'onde 9s ease-out infinite', flotte: 'flotte 6s ease-in-out infinite', monte: 'monte .9s cubic-bezier(.2,.8,.2,1) both', saute: 'saute .8s ease-in-out', eclat: 'eclat .9s ease-out both' },
       boxShadow: {
         'soft': '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05)',
         'soft-lg': '0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05)',

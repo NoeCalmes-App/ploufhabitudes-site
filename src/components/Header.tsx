@@ -17,8 +17,8 @@ export default function Header() {
     <header className="bg-plouf-background/85 backdrop-blur-md sticky top-0 z-50 border-b border-plouf-border/60">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
-          <img src={icone} alt="" width={40} height={40} className="w-10 h-10 rounded-xl shadow-soft" />
-          <span className="font-titre text-2xl font-bold text-plouf-title">Plouff Habitudes</span>
+          <img src={icone} alt="" width={44} height={44} className="w-11 h-11 rounded-[0.7rem] ring-1 ring-black/10 shadow-[0_3px_10px_rgba(74,62,54,0.18)]" />
+          <span className="font-titre text-2xl font-semibold text-plouf-title">Plouff Habitudes</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
@@ -58,7 +58,7 @@ export default function Header() {
                     location.pathname === link.path
                       ? 'text-plouf-title bg-plouf-background-secondary'
                       : 'text-plouf-subtitle'
-                  } font-semibold hover:bg-plouf-background-secondary transition-colors`}
+                  } font-medium hover:bg-plouf-background-secondary transition-colors`}
                 >
                   {link.label}
                 </Link>

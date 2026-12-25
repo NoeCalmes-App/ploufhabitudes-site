@@ -32,7 +32,7 @@ export default function Features({ lang }: FeaturesProps) {
         {t.map((p, i) => (
           <article key={p.titre} className={`relative overflow-hidden rounded-[2rem] ${panneaux[i].fond} h-[500px] sm:h-[640px] lg:h-[600px] text-center lg:text-left`}>
             <div className="relative z-10 p-7 lg:p-8">
-              <h3 className="font-titre font-bold text-plouf-title text-[1.7rem] leading-tight">{p.titre}</h3>
+              <h3 className="font-titre font-semibold text-plouf-title text-[1.7rem] leading-tight">{p.titre}</h3>
               <p className="mt-3 text-plouf-subtitle leading-relaxed">{p.texte}</p>
             </div>
             <img

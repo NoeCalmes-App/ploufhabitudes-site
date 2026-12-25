@@ -18,7 +18,7 @@ export default function FrenchSection({ lang }: FrenchSectionProps) {
         <path fill="currentColor" d="M0 0h1440v28c-180 44-360 44-540 14S540-8 360 22 120 66 0 40z" />
       </svg>
       <div className="relative z-10 max-w-3xl mx-auto text-center">
-        <h2 className="font-titre font-bold text-plouf-title tracking-tight text-5xl md:text-7xl [text-wrap:balance]">{t.titre}</h2>
+        <h2 className="font-titre font-semibold text-plouf-title tracking-tight text-5xl md:text-7xl [text-wrap:balance]">{t.titre}</h2>
         <p className="mt-5 text-lg md:text-xl text-plouf-title/75">{t.texte}</p>
         <div className="mt-9">
           <Boutiques lang={lang} centre />
@@ -26,7 +26,7 @@ export default function FrenchSection({ lang }: FrenchSectionProps) {
       </div>
 
       <div className="relative mx-auto mt-14 h-[230px] md:h-[320px] max-w-3xl">
-        {[0, 1.6, 3.2].map((d) => (
+        {[0, 3, 6].map((d) => (
           <span key={d} className="absolute left-1/2 bottom-[-30%] w-[520px] h-[520px] -ml-[260px] rounded-full border-2 border-white/70 animate-onde" style={{ animationDelay: `${d}s` }} aria-hidden="true" />
         ))}
         <div className="absolute left-1/2 -translate-x-1/2 bottom-[-16%] w-[300px] md:w-[400px]"><img src={plouff} alt="" width={760} height={745} loading="lazy" className="block w-full h-auto animate-flotte" /></div>

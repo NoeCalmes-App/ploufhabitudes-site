@@ -26,9 +26,6 @@ export default function FrenchSection({ lang }: FrenchSectionProps) {
       </div>
 
       <div className="relative mx-auto mt-14 h-[230px] md:h-[320px] max-w-3xl">
-        {[0, 3, 6].map((d) => (
-          <span key={d} className="absolute left-1/2 bottom-[-30%] w-[520px] h-[520px] -ml-[260px] rounded-full border-2 border-white/70 animate-onde" style={{ animationDelay: `${d}s` }} aria-hidden="true" />
-        ))}
         <div className="absolute left-1/2 -translate-x-1/2 bottom-[-16%] w-[300px] md:w-[400px]"><img src={plouff} alt="" width={760} height={745} loading="lazy" className="block w-full h-auto animate-flotte" /></div>
       </div>
       {/* l'eau, sur toute la largeur, devant Plouff */}
